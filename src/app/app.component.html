@@ -1,0 +1,23 @@
+<mat-card class="container">
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Search disease name or code</mat-label>
+    <input matInput type="text" [value]="searchQuery()" (input)="onInputChange($event)"
+      [disabled]="diseaseService.loading()" />
+  </mat-form-field>
+
+  <mat-progress-bar *ngIf="diseaseService.loading()" mode="indeterminate"></mat-progress-bar>
+
+  <mat-error *ngIf="diseaseService.error()">
+    {{ diseaseService.error() }}
+  </mat-error>
+
+  <mat-list *ngIf="!diseaseService.loading() && !diseaseService.error()">
+    <mat-list-item *ngFor="let disease of filteredDiseases()">
+      <h3 matListItemTitle> <span [innerHtml]="disease.name | highlighter:searchQuery():'partial'"></span>
+        (<span [innerHTML]="disease.code | highlighter:searchQuery():'partial'"></span>)</h3>
+      <p matListItemLine>
+        <span>{{disease.abbr}}</span>
+      </p>
+    </mat-list-item>
+  </mat-list>
+</mat-card>
